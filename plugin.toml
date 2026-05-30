@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-rxnorm-concepts"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "RxNorm concept subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-rxnorm-concepts"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "rxnorm.concept/list",
+  "rxnorm.concept/get",
+  "rxnorm.concept/schema",
+  "health/check",
+]
+subject_kinds = ["rxnorm.concept"]
+
+[[env]]
+key = "RXNORM_SEARCH"
+description = "Optional RxNorm drug-name search. Defaults to aspirin."
+required = false
+
+[[env]]
+key = "RXNORM_TTY"
+description = "Optional local term-type filter such as IN, BN, SCD, SBD, BPCK, or GPCK."
+required = false
+
+[[env]]
+key = "RXNORM_SUPPRESS"
+description = "Optional local suppress flag filter such as N, E, O, or Y."
+required = false
+
+[[env]]
+key = "RXNORM_API_URL"
+description = "Optional RxNorm REST API base URL. Defaults to https://rxnav.nlm.nih.gov/REST."
+required = false
+
+[[env]]
+key = "RXNORM_LOCAL_QUERY"
+description = "Optional local text query applied to RxNorm concepts after fetch."
+required = false
+
+[[env]]
+key = "RXNORM_LIMIT"
+description = "Optional maximum concept count from 1 to 250. Defaults to 50."
+required = false
